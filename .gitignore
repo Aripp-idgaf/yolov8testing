@@ -213,3 +213,16 @@ __marimo__/
 
 # InsightFace model cache
 models_cache/
+
+# Python virtual environments
+myenv/
+dbvenv/
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
