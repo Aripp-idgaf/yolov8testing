@@ -3,341 +3,837 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beranda - GRAYMOO Absensi Dosen</title>
-  <link rel="stylesheet" href="/dosen/beranda.css" />
+  <title>Beranda Dosen - RAYMOO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      font-family: 'Poppins', sans-serif;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Background Sidebar seragam dengan Admin */
+    .sidebar-raymoo {
+      background-color: #06124A;
+      background-image: url("{{ url_for('static', filename='img/bg-sidebar.png') }}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Kapsul menu aktif seragam dengan Admin */
+    .menu-active-raymoo {
+      background: linear-gradient(90deg, #5876D8 0%, #3E58BA 100%);
+      box-shadow: 0 4px 14px rgba(68, 97, 204, 0.45);
+      border: 1px solid rgba(151, 175, 255, 0.45);
+    }
+
+    /* Custom dropdown form sesi (#D9E2FF + striped menu) */
+    .raymoo-select-trigger {
+      background-color: #D9E2FF;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .raymoo-select-trigger:hover {
+      background-color: #CEDAFF;
+    }
+    .raymoo-dropdown-menu {
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+    }
+    .raymoo-option:nth-child(odd) {
+      background-color: #FFFFFF;
+    }
+    .raymoo-option:nth-child(even) {
+      background-color: #DCE4FF;
+    }
+    .raymoo-option:hover {
+      background-color: #C4D4FF;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-white text-slate-900 antialiased">
 
-  <!-- ================= SIDEBAR ================= -->
-  <aside class="sidebar" id="sidebar">
-    <div>
-      <!-- Logo GRAYMOO -->
-      <a href="/dosen/beranda" class="sidebar-brand">
-        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M8 15V8H15" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M33 8H40V15" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M8 33V40H15" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M33 40H40V33" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M32 18.5C30.3 15.8 27.3 14 23.8 14C18.4 14 14 18.5 14 24C14 29.5 18.4 34 23.8 34C28.7 34 32.8 30.4 33.5 25.6H24.5V22H37V24.5C37 31.8 31.2 37.5 23.8 37.5C16.3 37.5 10.5 31.5 10.5 24C10.5 16.5 16.3 10.5 23.8 10.5C28.8 10.5 33.1 13.1 35.3 17L32 18.5Z" fill="white"/>
-        </svg>
-        <span class="brand-text">RAYMOO</span>
-      </a>
+  <div class="min-h-screen flex">
 
-      <!-- Menu Navigasi -->
-      <ul class="sidebar-menu">
-        <li>
-          <a href="/dosen/beranda" class="nav-link active">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- SIDEBAR KIRI (SERAGAM DENGAN ADMIN) -->
+    <aside id="sidebar" class="w-[255px] h-screen sticky top-0 shrink-0 sidebar-raymoo text-white flex flex-col justify-between px-5 py-5 transition-all duration-300">
+      <div>
+        <!-- Logo RAYMOO -->
+        <div class="flex justify-center mb-7">
+          <img src="{{ url_for('static', filename='img/logo-raymoo.svg') }}"
+               alt="Logo RAYMOO"
+               class="h-14 w-auto object-contain" />
+        </div>
+
+        <!-- Navigasi Menu -->
+        <nav class="space-y-2.5 text-[15px]">
+          <!-- Beranda (Aktif) -->
+          <a href="/dosen/beranda" id="navBeranda"
+             class="menu-active-raymoo flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" />
             </svg>
-            <span class="nav-label">Beranda</span>
+            <span>Beranda</span>
           </a>
-        </li>
-        <li>
-          <a href="/dosen/data_mahasiswa" class="nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <circle cx="12" cy="8" r="4"/>
-              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"/>
+
+          <!-- Data Mahasiswa -->
+          <a href="/dosen/mahasiswa"
+             class="flex items-center gap-3.5 px-4 py-3 rounded-xl font-medium text-white/90 hover:bg-white/10 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
             </svg>
-            <span class="nav-label">Data Mahasiswa</span>
+            <span>Data Mahasiswa</span>
           </a>
-        </li>
-        <li>
-          <a href="/dosen/absensi" class="nav-link">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <rect x="3" y="4" width="18" height="17" rx="2"/>
-              <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/>
+
+          <!-- Absensi -->
+          <a href="/dosen/absensi"
+             class="flex items-center gap-3.5 px-4 py-3 rounded-xl font-medium text-white/90 hover:bg-white/10 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <span class="nav-label">Absensi</span>
+            <span>Absensi</span>
           </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Footer Log Out -->
-    <div class="sidebar-footer">
-      <a href="/login" class="nav-link" onclick="handleLogout(event)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="16 17 21 12 16 7" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="21" y1="12" x2="9" y2="12" stroke-linecap="round"/>
-        </svg>
-        <span class="nav-label">Log out</span>
-      </a>
-    </div>
-  </aside>
-
-  <!-- ================= MAIN CONTENT (TINGKAT 1: BERANDA) ================= -->
-  <main class="main-wrapper">
-    <!-- Topbar -->
-    <header class="topbar">
-      <button class="menu-toggle" id="toggleSidebar" aria-label="Toggle Menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
-          <line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/>
-          <line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round"/>
-        </svg>
-      </button>
-      <div class="page-header-text">
-        <h1>Selamat Datang, Dosen!</h1>
-        <p>Pantau dan kelola absensi dengan mudah</p>
-      </div>
-    </header>
-
-    <!-- 4 Kartu Ringkasan Statistik -->
-    <section class="stats-grid-4">
-      <!-- Kartu 1 -->
-      <div class="stat-card grey">
-        <div class="stat-top">
-          <div class="stat-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-            </svg>
-          </div>
-          <span class="stat-title">Total Mahasiswa</span>
-        </div>
-        <div class="stat-value-wrap">
-          <div class="stat-value">{{ stats.total_mahasiswa if stats is defined else 45 }}</div>
-          <div class="stat-trend">↑ 3 dari kemarin</div>
-        </div>
+        </nav>
       </div>
 
-      <!-- Kartu 2 -->
-      <div class="stat-card white">
-        <div class="stat-top">
-          <div class="stat-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <span class="stat-title">Hadir Hari Ini</span>
-        </div>
-        <div class="stat-value-wrap">
-          <div class="stat-value">{{ stats.hadir if stats is defined else 38 }}</div>
-          <div class="stat-trend">↑ 5 dari kemarin</div>
-        </div>
-      </div>
-
-      <!-- Kartu 3 -->
-      <div class="stat-card grey">
-        <div class="stat-top">
-          <div class="stat-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round"/>
-              <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <span class="stat-title">Tidak Hadir Hari ini</span>
-        </div>
-        <div class="stat-value-wrap">
-          <div class="stat-value">{{ stats.tidak_hadir if stats is defined else 2 }}</div>
-          <div class="stat-trend">↓ 1 dari kemarin</div>
-        </div>
-      </div>
-
-      <!-- Kartu 4 -->
-      <div class="stat-card white">
-        <div class="stat-top">
-          <div class="stat-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="9"/>
-              <polyline points="12 7 12 12 15 14" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <span class="stat-title">Waktu Absensi</span>
-        </div>
-        <div class="stat-value-wrap">
-          <div class="stat-value">
-            <span id="displayDurasi">15</span>
-            <span class="stat-unit">Menit</span>
-          </div>
-          <div class="stat-trend faint" id="displaySubJam">-12:00</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bar Tanggal & Jam -->
-    <section class="datetime-bar">
-      <div class="datetime-pill date-select">
-        <span id="tanggalHariIni">Jum'at, 06 November 2026</span>
-        <span class="chevron-right">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Tombol Log out -->
+      <div class="pt-6">
+        <button type="button" onclick="openLogoutModal()"
+                class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-medium text-white/95 hover:bg-white/10 transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1" />
           </svg>
-        </span>
+          <span>Log out</span>
+        </button>
       </div>
-      <div class="datetime-pill clock-box" id="jamSekarang">
-        10.00 WIB
-      </div>
-    </section>
+    </aside>
 
-    <!-- Form Pengaturan Sesi Absensi -->
-    <form id="formSesiAbsensi">
-      <div class="form-card">
-        <!-- Baris 1: Tingkatan & Kelas -->
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="tingkatan" class="form-label">Tingkatan</label>
-            <div class="select-wrapper">
-              <select id="tingkatan" class="form-select" required>
-                <option value="" disabled selected>Pilih Tingkatan</option>
-                <option value="Tingkat 1 (Semester 1)">Tingkat 1 ( Semester 1 )</option>
-                <option value="Tingkat 2 (Semester 3)">Tingkat 2 ( Semester 3 )</option>
-                <option value="Tingkat 3 (Semester 5)">Tingkat 3 ( Semester 5 )</option>
-                <option value="Tingkat 4 (Semester 7)">Tingkat 4 ( Semester 7 )</option>
-              </select>
-              <span class="select-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </div>
-          </div>
+    <!-- AREA KANAN (HEADER + KONTEN UTAMA) -->
+    <div class="flex-1 min-w-0 flex flex-col bg-white">
 
-          <div class="form-group">
-            <label for="kelas" class="form-label" aria-label="Kelas">&nbsp;</label>
-            <div class="select-wrapper">
-              <select id="kelas" class="form-select">
-                <option value="-" selected>-</option>
-                <option value="Kelas A">Kelas A</option>
-                <option value="Kelas B">Kelas B</option>
-                <option value="Kelas C">Kelas C</option>
-              </select>
-              <span class="select-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
-            </div>
+      <!-- HEADER BAR KREM (Sama tinggi h-[80px] dengan Admin) -->
+      <header class="bg-[#FFF3D1] h-[80px] shrink-0 px-7 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <button id="toggleSidebar" type="button" aria-label="Buka atau tutup sidebar"
+                  class="p-1.5 rounded-lg text-slate-900 hover:bg-black/5 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div>
+            <h1 class="text-xl sm:text-[22px] font-semibold text-slate-950 leading-tight">
+              Selamat Datang, Dosen!
+            </h1>
+            <p class="text-xs text-slate-700 mt-0.5">
+              Pantau dan kelola absensi dengan mudah
+            </p>
           </div>
         </div>
+      </header>
 
-        <!-- Baris 2: Nama Mata Kuliah -->
-        <div class="form-group full-width">
-          <label for="mataKuliah" class="form-label">Nama Mata Kuliah</label>
-          <div class="select-wrapper">
-            <select id="mataKuliah" class="form-select" required>
-              <option value="" disabled selected>Pilih Mata Kuliah</option>
-              <option value="Machine Learning">Machine Learning</option>
-              <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
-              <option value="Pemrograman Web">Pemrograman Web</option>
-              <option value="Statistika Terapan">Statistika Terapan</option>
-            </select>
-            <span class="select-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- KONTEN UTAMA -->
+      <main class="flex-1 px-7 py-5">
+
+        <!-- ================================================================ -->
+        <!-- TAMPILAN 1 (AWAL): JADWAL PERKULIAHAN (GAMBAR 2 FIGMA)            -->
+        <!-- ================================================================ -->
+        <div id="viewJadwal" class="space-y-5">
+
+          <!-- 3 KARTU RINGKASAN ATAS -->
+          <section class="grid grid-cols-1 md:grid-cols-[1.05fr_1.45fr_0.95fr] gap-5">
+            <!-- Kartu 1: Kelas Hari ini (Krem) -->
+            <div class="bg-[#FFF3D1] rounded-2xl px-6 py-4 shadow-[0_3px_14px_rgba(0,0,0,0.06)] flex items-center justify-center gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#D7E3FF] text-[#2B59E3] flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9.5 11a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Zm6.25.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM4 17.75C4 15.13 6.46 13 9.5 13s5.5 2.13 5.5 4.75V19H4v-1.25Zm12.25 1.25h3.75v-1c0-1.95-1.72-3.55-3.95-3.73.59.95.95 2.08.95 3.28V19h-.75Z" />
+                </svg>
+              </span>
+              <div class="flex items-center gap-3">
+                <span class="text-sm sm:text-base font-medium text-slate-900">Kelas Hari ini</span>
+                <span id="kelasHariIniCount" class="text-[28px] font-bold text-slate-950 leading-none">
+                  {{ kelas_hari_ini if kelas_hari_ini is defined else 2 }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Kartu 2: Tanggal (Biru Muda) -->
+            <div class="bg-[#DCE5FB] rounded-2xl px-6 py-4 shadow-[0_3px_14px_rgba(0,0,0,0.06)] flex items-center justify-center gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#E8EFFF] text-[#2B59E3] flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 2a1 1 0 011 1v1h8V3a1 1 0 112 0v1h1.5A2.5 2.5 0 0122 6.5v13a2.5 2.5 0 01-2.5 2.5h-15A2.5 2.5 0 012 19.5v-13A2.5 2.5 0 014.5 4H6V3a1 1 0 011-1zm13 8H4v9.5a.5.5 0 00.5.5h15a.5.5 0 00.5-.5V10zM8 12h2v2H8v-2zm3 0h2v2h-2v-2zm3 0h2v2h-2v-2zm-6 3h2v2H8v-2zm3 0h2v2h-2v-2z" />
+                </svg>
+              </span>
+              <span id="tanggalCardText" class="text-sm sm:text-base font-medium text-slate-900">Senin, 09 November 2026</span>
+            </div>
+
+            <!-- Kartu 3: Jam WIB (Krem) -->
+            <div class="bg-[#FFF3D1] rounded-2xl px-6 py-4 shadow-[0_3px_14px_rgba(0,0,0,0.06)] flex items-center justify-center gap-3.5">
+              <span class="w-10 h-10 rounded-full bg-[#D7E3FF] flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="#2B59E3" />
+                  <path d="M12 7.5V12l3 2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                </svg>
+              </span>
+              <span id="jamCardText" class="text-base sm:text-lg font-bold text-slate-950">10.00 WIB</span>
+            </div>
+          </section>
+
+          <!-- KARTU TABEL JADWAL PERKULIAHAN -->
+          <section class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_4px_18px_rgba(0,0,0,0.06)] px-6 py-5">
+            <!-- Header Card: Judul + Filter Tingkat -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 class="text-lg font-semibold text-slate-950">Jadwal Perkuliahan</h2>
+
+              <!-- Dropdown Filter Tingkat -->
+              <div class="relative" id="filterTingkatWrapper">
+                <button type="button" id="filterTingkatBtn"
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg border border-slate-300/80 bg-white hover:bg-slate-50 text-xs font-medium text-slate-600 transition cursor-pointer">
+                  <span id="filterTingkatLabel">Tingkat 1 (Semester 1)</span>
+                  <svg id="filterTingkatChevron" xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-slate-500 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="filterTingkatMenu"
+                     class="hidden absolute right-0 mt-1.5 w-52 rounded-xl overflow-hidden border border-indigo-100 bg-white shadow-[0_10px_25px_rgba(15,23,42,0.14)] z-30 text-xs">
+                  <div class="tingkat-filter-opt raymoo-option px-4 py-2.5 text-slate-700 cursor-pointer" data-key="Tingkat 1 ( Semester 1 )" data-short="Tingkat 1 (Semester 1)">Tingkat 1 (Semester 1)</div>
+                  <div class="tingkat-filter-opt raymoo-option px-4 py-2.5 text-slate-700 cursor-pointer" data-key="Tingkat 2 ( Semester 3 )" data-short="Tingkat 2 (Semester 3)">Tingkat 2 (Semester 3)</div>
+                  <div class="tingkat-filter-opt raymoo-option px-4 py-2.5 text-slate-700 cursor-pointer" data-key="Tingkat 3 ( Semester 5 )" data-short="Tingkat 3 (Semester 5)">Tingkat 3 (Semester 5)</div>
+                  <div class="tingkat-filter-opt raymoo-option px-4 py-2.5 text-slate-700 cursor-pointer" data-key="Tingkat 4 ( Semester 7 )" data-short="Tingkat 4 (Semester 7)">Tingkat 4 (Semester 7)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabel Jadwal -->
+            <div class="overflow-x-auto">
+              <div class="min-w-[680px]">
+                <!-- Header Tabel Biru Muda -->
+                <div class="grid grid-cols-12 bg-[#DCE5FB] rounded-lg px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900">
+                  <div class="col-span-2 text-center">Hari</div>
+                  <div class="col-span-1 text-center">SKS</div>
+                  <div class="col-span-4 pl-6">Mata Kuliah</div>
+                  <div class="col-span-3 text-center">Jam</div>
+                  <div class="col-span-2 text-center">Ruang Kelas</div>
+                </div>
+
+                <!-- Baris Data Jadwal (Dirender via JS) -->
+                <div id="jadwalRowsContainer" class="divide-y divide-slate-200/75 text-xs sm:text-[13px] text-slate-800"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAMPILAN 2 (SETELAH KLIK HARI): FORM SESI ABSENSI (GAMBAR 3)      -->
+        <!-- ================================================================ -->
+        <div id="viewFormSesi" class="hidden space-y-4">
+
+          <!-- Bar Navigasi Kembali ke Jadwal -->
+          <div class="flex items-center justify-between">
+            <button type="button" id="btnKembaliJadwal"
+                    class="inline-flex items-center gap-2 text-xs font-semibold text-[#3E58BA] hover:text-[#2B439E] bg-[#EEF2FF] hover:bg-[#DCE5FB] px-3.5 py-1.5 rounded-lg transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
-            </span>
+              <span>Kembali ke Jadwal Perkuliahan</span>
+            </button>
           </div>
-        </div>
 
-        <!-- Baris 3: Jadwal Mata Kuliah & Waktu Absensi -->
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="jadwalKuliah" class="form-label">Jadwal Mata Kuliah</label>
-            <div class="select-wrapper">
-              <select id="jadwalKuliah" class="form-select" required>
-                <option value="" disabled selected>Pilih Jadwal Mata Kuliah</option>
-                <option value="10.30-13.00">10.30-13.00</option>
-                <option value="11.00-13.30">11.00-13.30</option>
-                <option value="11.30-14.00">11.30-14.00</option>
-              </select>
-              <span class="select-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+          <!-- 4 KARTU STATISTIK -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Total Mahasiswa (Krem) -->
+            <div class="bg-[#FFF3D1] rounded-2xl px-5 py-4 shadow-[0_3px_10px_rgba(0,0,0,0.05)]">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#DCE5FF] text-[#2B59E3] flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9.5 11a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Zm6.25.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM4 17.75C4 15.13 6.46 13 9.5 13s5.5 2.13 5.5 4.75V19H4v-1.25Zm12.25 1.25h3.75v-1c0-1.95-1.72-3.55-3.95-3.73.59.95.95 2.08.95 3.28V19h-.75Z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-slate-800">Total Mahasiswa</span>
+              </div>
+              <div class="mt-2 pl-11">
+                <div class="text-[28px] font-bold text-slate-900 leading-none">{{ total_mahasiswa|default(45) }}</div>
+                <p class="text-[11px] font-medium text-emerald-600 mt-1.5">↑ 3 dari kemarin</p>
+              </div>
             </div>
-          </div>
 
-          <div class="form-group">
-            <label for="waktuAbsensi" class="form-label">Waktu Absensi</label>
-            <div class="select-wrapper">
-              <select id="waktuAbsensi" class="form-select" required>
-                <option value="" disabled selected>Pilih Waktu Absensi</option>
-                <option value="5">5 Menit</option>
-                <option value="10">10 Menit</option>
-                <option value="15">15 Menit</option>
-              </select>
-              <span class="select-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+            <!-- Hadir Hari Ini (Biru Muda) -->
+            <div class="bg-[#DCE5FB] rounded-2xl px-5 py-4 shadow-[0_3px_10px_rgba(0,0,0,0.05)]">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#2B59E3] text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-slate-800">Hadir Hari Ini</span>
+              </div>
+              <div class="mt-2 pl-11">
+                <div class="text-[28px] font-bold text-slate-900 leading-none">{{ hadir_hari_ini|default(38) }}</div>
+                <p class="text-[11px] font-medium text-emerald-600 mt-1.5">↑ 5 dari kemarin</p>
+              </div>
             </div>
-          </div>
+
+            <!-- Tidak Hadir Hari ini (Krem) -->
+            <div class="bg-[#FFF3D1] rounded-2xl px-5 py-4 shadow-[0_3px_10px_rgba(0,0,0,0.05)]">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#2B59E3] text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-slate-800">Tidak Hadir Hari ini</span>
+              </div>
+              <div class="mt-2 pl-11">
+                <div class="text-[28px] font-bold text-slate-900 leading-none">{{ tidak_hadir_hari_ini|default(2) }}</div>
+                <p class="text-[11px] font-medium text-[#4C6EF5] mt-1.5">↓ 1 dari kemarin</p>
+              </div>
+            </div>
+
+            <!-- Waktu Absensi (Biru Muda) -->
+            <div class="bg-[#DCE5FB] rounded-2xl px-5 py-4 shadow-[0_3px_10px_rgba(0,0,0,0.05)]">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#2B59E3] text-white flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium text-slate-800">Waktu Absensi</span>
+              </div>
+              <div class="mt-2 pl-11">
+                <div class="flex items-baseline gap-1.5 leading-none">
+                  <span id="statWaktuAngka" class="text-[28px] font-bold text-slate-900">{{ waktu_absensi|default('-') }}</span>
+                  <span class="text-sm font-semibold text-slate-800">Menit</span>
+                </div>
+                <p id="statWaktuCountdown" class="text-[11px] font-medium text-[#4C6EF5] mt-1.5">-12:00</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAR TANGGAL & JAM WIB -->
+          <section class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-9 relative">
+              <button type="button" id="dateDisplayBtn"
+                      class="w-full h-[46px] bg-white rounded-xl border border-slate-100 shadow-[0_3px_10px_rgba(0,0,0,0.06)] px-5 flex items-center justify-center relative text-sm font-medium text-slate-800 hover:bg-slate-50 transition cursor-pointer">
+                <span id="tanggalFormText">Jum'at, 06 November 2026</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500 absolute right-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <input type="date" id="hiddenDatePicker" class="sr-only" />
+            </div>
+
+            <div class="md:col-span-3">
+              <div class="w-full h-[46px] bg-white rounded-xl border border-slate-100 shadow-[0_3px_10px_rgba(0,0,0,0.06)] px-5 flex items-center justify-center text-sm font-bold text-slate-900">
+                <span id="jamFormText">10.00 WIB</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- FORM PENGATURAN SESI ABSENSI -->
+          <form id="formSesiAbsensi" method="POST" action="/dosen/beranda">
+            <input type="hidden" name="tanggal" id="inputTanggal" value="" />
+            <input type="hidden" name="tingkatan_1" id="inputTingkatan1" value="" />
+            <input type="hidden" name="tingkatan_2" id="inputTingkatan2" value="-" />
+            <input type="hidden" name="mata_kuliah" id="inputMataKuliah" value="" />
+            <input type="hidden" name="jadwal_kuliah" id="inputJadwal" value="" />
+            <input type="hidden" name="waktu_absensi" id="inputWaktuAbsensi" value="" />
+            <input type="hidden" name="ruang_kelas" id="inputRuangKelas" value="" />
+
+            <section class="bg-white rounded-2xl border border-slate-100 shadow-[0_4px_16px_rgba(0,0,0,0.06)] px-6 py-5 space-y-4">
+              <!-- Baris 1: Tingkatan (2 kolom) -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-800 mb-2">Tingkatan</label>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div class="relative custom-select" data-target="inputTingkatan1" data-placeholder="Pilih Tingkatan">
+                    <button type="button" class="raymoo-select-trigger w-full h-[40px] rounded-lg px-4 flex items-center justify-between text-xs text-slate-400 cursor-pointer">
+                      <span class="selected-label truncate">Pilih Tingkatan</span>
+                      <svg class="chevron-icon h-4 w-4 text-slate-500 transition-transform duration-150 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    <div class="raymoo-dropdown-menu hidden absolute left-0 right-0 mt-1 rounded-lg overflow-hidden border border-indigo-100 z-30 text-xs">
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Tingkat 1 ( Semester 1 )">Tingkat 1 ( Semester 1 )</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Tingkat 2 ( Semester 3 )">Tingkat 2 ( Semester 3 )</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Tingkat 3 ( Semester 5 )">Tingkat 3 ( Semester 5 )</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Tingkat 4 ( Semester 7 )">Tingkat 4 ( Semester 7 )</div>
+                    </div>
+                  </div>
+
+                  <div class="relative custom-select" data-target="inputTingkatan2" data-placeholder="-">
+                    <button type="button" class="raymoo-select-trigger w-full h-[40px] rounded-lg px-4 flex items-center justify-between text-xs text-slate-500 cursor-pointer">
+                      <span class="selected-label truncate">-</span>
+                      <svg class="chevron-icon h-4 w-4 text-slate-500 transition-transform duration-150 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    <div class="raymoo-dropdown-menu hidden absolute left-0 right-0 mt-1 rounded-lg overflow-hidden border border-indigo-100 z-30 text-xs">
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="-">-</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Tingkat 1 ( Semester 1 )">Tingkat 1 ( Semester 1 )</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Tingkat 2 ( Semester 3 )">Tingkat 2 ( Semester 3 )</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Tingkat 3 ( Semester 5 )">Tingkat 3 ( Semester 5 )</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Tingkat 4 ( Semester 7 )">Tingkat 4 ( Semester 7 )</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Baris 2: Nama Mata Kuliah -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-800 mb-2">Nama Mata Kuliah</label>
+                <div class="relative custom-select" data-target="inputMataKuliah" data-placeholder="Pilih Mata Kuliah">
+                  <button type="button" class="raymoo-select-trigger w-full h-[40px] rounded-lg px-4 flex items-center justify-between text-xs text-slate-400 cursor-pointer">
+                    <span class="selected-label truncate">Pilih Mata Kuliah</span>
+                    <svg class="chevron-icon h-4 w-4 text-slate-500 transition-transform duration-150 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  <div class="raymoo-dropdown-menu hidden absolute left-0 right-0 mt-1 rounded-lg overflow-hidden border border-indigo-100 z-30 text-xs max-h-56 overflow-y-auto">
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Design Thinking">Design Thinking</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Machine Learning">Machine Learning</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Pengantar Perangkat Lunak">Pengantar Perangkat Lunak</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Logika Matematika">Logika Matematika</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Perancangan Basis Data">Perancangan Basis Data</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Algoritma Pemrograman">Algoritma Pemrograman</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Desain Interaksi Pengguna">Desain Interaksi Pengguna</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Proses Perangkat Lunak">Proses Perangkat Lunak</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Baris 3: Jadwal Mata Kuliah & Waktu Absensi -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-800 mb-2">Jadwal Mata Kuliah</label>
+                  <div class="relative custom-select" data-target="inputJadwal" data-placeholder="Pilih Jadwal Mata Kuliah">
+                    <button type="button" class="raymoo-select-trigger w-full h-[40px] rounded-lg px-4 flex items-center justify-between text-xs text-slate-400 cursor-pointer">
+                      <span class="selected-label truncate">Pilih Jadwal Mata Kuliah</span>
+                      <svg class="chevron-icon h-4 w-4 text-slate-500 transition-transform duration-150 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    <div class="raymoo-dropdown-menu hidden absolute left-0 right-0 mt-1 rounded-lg overflow-hidden border border-indigo-100 z-30 text-xs">
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="08.00-10.30">08.00-10.30</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="09.00-11.30">09.00-11.30</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="10.30-13.00">10.30-13.00</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="11.00-14.30">11.00-14.30</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="11.30-14.00">11.30-14.00</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="13.00-15.30">13.00-15.30</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-800 mb-2">Waktu Absensi</label>
+                  <div class="relative custom-select" data-target="inputWaktuAbsensi" data-sync-stat="waktu" data-placeholder="Pilih Waktu Absensi">
+                    <button type="button" class="raymoo-select-trigger w-full h-[40px] rounded-lg px-4 flex items-center justify-between text-xs text-slate-400 cursor-pointer">
+                      <span class="selected-label truncate">Pilih Waktu Absensi</span>
+                      <svg class="chevron-icon h-4 w-4 text-slate-500 transition-transform duration-150 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    <div class="raymoo-dropdown-menu hidden absolute left-0 right-0 mt-1 rounded-lg overflow-hidden border border-indigo-100 z-30 text-xs">
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="5 Menit" data-minutes="5">5 Menit</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="10 Menit" data-minutes="10">10 Menit</div>
+                      <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="15 Menit" data-minutes="15">15 Menit</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Baris 4: Ruang Kelas -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-800 mb-2">Ruang Kelas</label>
+                <div class="relative custom-select" data-target="inputRuangKelas" data-placeholder="Pilih Ruang Kelas">
+                  <button type="button" class="raymoo-select-trigger w-full h-[40px] rounded-lg px-4 flex items-center justify-between text-xs text-slate-400 cursor-pointer">
+                    <span class="selected-label truncate">Pilih Ruang Kelas</span>
+                    <svg class="chevron-icon h-4 w-4 text-slate-500 transition-transform duration-150 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  <div class="raymoo-dropdown-menu hidden absolute left-0 right-0 mt-1 rounded-lg overflow-hidden border border-indigo-100 z-30 text-xs">
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Ruang 1">Ruang 1</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Ruang 2">Ruang 2</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Ruang 3">Ruang 3</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Ruang 4">Ruang 4</div>
+                    <div class="raymoo-option px-4 py-2 text-slate-700 cursor-pointer" data-value="Lab. 1">Lab. 1</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TOMBOL SIMPAN -->
+            <div class="flex justify-end mt-4">
+              <button type="submit"
+                      class="bg-[#56C942] hover:bg-[#49B536] active:scale-[0.98] text-white font-bold text-xs tracking-wider px-10 py-2.5 rounded-lg shadow-[0_4px_12px_rgba(86,201,66,0.35)] transition cursor-pointer">
+                SIMPAN
+              </button>
+            </div>
+          </form>
         </div>
 
-        <!-- Baris 4: Ruang Kelas -->
-        <div class="form-group last-row">
-          <label for="ruangKelas" class="form-label">Ruang Kelas</label>
-          <div class="select-wrapper">
-            <select id="ruangKelas" class="form-select" required>
-              <option value="" disabled selected>Pilih Ruang Kelas</option>
-              <option value="Ruang 1">Ruang 1</option>
-              <option value="Ruang 2">Ruang 2</option>
-              <option value="Ruang 3">Ruang 3</option>
-              <option value="Ruang 4">Ruang 4</option>
-            </select>
-            <span class="select-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-        </div>
-      </div>
+      </main>
+    </div>
 
-      <!-- Tombol Simpan -->
-      <div class="form-actions">
-        <button type="submit" class="btn-primary-dark">SIMPAN</button>
-      </div>
-    </form>
-  </main>
-
-  <!-- Toast Konfirmasi -->
-  <div class="toast-notification" id="toastMsg">
-    <span>✓</span>
-    <span id="toastText">Pengaturan sesi absensi berhasil disimpan!</span>
   </div>
 
+  <!-- MODAL KONFIRMASI LOGOUT (SERAGAM DENGAN ADMIN) -->
+  <div id="logoutModal"
+       onclick="if (event.target === this) closeLogoutModal()"
+       class="fixed inset-0 z-50 hidden bg-black/45 flex items-center justify-center p-4">
+    <div class="bg-[#E2E6F0] rounded-[22px] w-full max-w-[360px] px-7 py-6 shadow-[0_12px_30px_rgba(0,0,0,0.22)] border border-[#B8C2DA] text-center">
+      <div class="w-12 h-12 rounded-full bg-[#5D8BFF] text-white mx-auto flex items-center justify-center mb-3.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1" />
+        </svg>
+      </div>
+      <h3 class="text-[17px] font-semibold text-black tracking-tight">
+        Konfirmasi Logout
+      </h3>
+      <p class="text-[11px] text-[#6B7280] mt-1.5 leading-relaxed">
+        Apakah Anda yakin ingin logout dari akun Anda?, Anda perlu login kembali untuk mengakses sistem
+      </p>
+      <div class="mt-5 flex items-center justify-center gap-3 text-xs">
+        <button type="button" onclick="closeLogoutModal()"
+                class="min-w-[105px] px-5 py-2.5 rounded-xl bg-[#ECEEF2] hover:bg-white border border-[#5D8BFF] text-black font-medium transition cursor-pointer">
+          Batal
+        </button>
+        <a href="{{ url_for('login', logout=1) }}"
+           class="min-w-[105px] px-5 py-2.5 rounded-xl bg-[#5D8BFF] hover:bg-[#4A7AFF] text-white font-medium shadow-[0_4px_10px_rgba(93,139,255,0.4)] transition inline-flex items-center justify-center">
+          Ya
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toastInfo" class="hidden fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg z-50"></div>
+
   <script>
-    // Toggle Sidebar
-    const sidebar = document.getElementById('sidebar');
-    const toggleBtn = document.getElementById('toggleSidebar');
-    toggleBtn.addEventListener('click', () => {
-      sidebar.classList.toggle('collapsed');
+    // =========================================================================
+    // 1. DATA JADWAL PERKULIAHAN
+    //    (Tingkat 1 sesuai Figma; Tingkat 2-4 berisi contoh sementara —
+    //     nanti tinggal diganti dengan data JSON dari Flask / PostgreSQL)
+    // =========================================================================
+    const JADWAL_DATA = {
+      'Tingkat 1 ( Semester 1 )': [
+        { hari: 'Senin',  sks: 3, mk: 'Design Thinking',           jam: '08.00-10.30', ruang: 'Ruang 3' },
+        { hari: 'Senin',  sks: 3, mk: 'Machine Learning',          jam: '11.00-14.30', ruang: 'Lab. 1' },
+        { hari: 'Selasa', sks: 3, mk: 'Pengantar Perangkat Lunak', jam: '09.00-11.30', ruang: 'Ruang 3' },
+        { hari: 'Selasa', sks: 3, mk: 'Logika Matematika',         jam: '11.30-14.00', ruang: 'Ruang 1' },
+        { hari: 'Rabu',   sks: 3, mk: 'Perancangan Basis Data',    jam: '08.00-10.30', ruang: 'Lab. 1' },
+        { hari: 'Rabu',   sks: 3, mk: 'Algoritma Pemrograman',     jam: '11.30-14.00', ruang: 'Lab. 1' },
+        { hari: 'Kamis',  sks: 3, mk: 'Desain Interaksi Pengguna', jam: '08.00-10.30', ruang: 'Lab. 1' },
+        { hari: "Ju'mat", sks: 3, mk: 'Proses Perangkat Lunak',    jam: '08.00-10.30', ruang: 'Ruang 2' }
+      ],
+      'Tingkat 2 ( Semester 3 )': [
+        { hari: 'Senin',  sks: 3, mk: 'Perancangan Basis Data',    jam: '08.00-10.30', ruang: 'Lab. 1' },
+        { hari: 'Rabu',   sks: 3, mk: 'Algoritma Pemrograman',     jam: '10.30-13.00', ruang: 'Ruang 2' }
+      ],
+      'Tingkat 3 ( Semester 5 )': [
+        { hari: 'Selasa', sks: 3, mk: 'Machine Learning',          jam: '08.00-10.30', ruang: 'Lab. 1' },
+        { hari: 'Kamis',  sks: 3, mk: 'Proses Perangkat Lunak',    jam: '13.00-15.30', ruang: 'Ruang 3' }
+      ],
+      'Tingkat 4 ( Semester 7 )': [
+        { hari: "Ju'mat", sks: 3, mk: 'Design Thinking',           jam: '08.00-10.30', ruang: 'Ruang 1' }
+      ]
+    };
+
+    let selectedTingkatKey = 'Tingkat 1 ( Semester 1 )';
+
+    // =========================================================================
+    // 2. TOGGLE SIDEBAR & MODAL LOGOUT (SERAGAM DENGAN ADMIN)
+    // =========================================================================
+    document.getElementById('toggleSidebar').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('hidden');
     });
 
-    // Simpan Pengaturan Absensi & Update Kartu Waktu Absensi
-    const form = document.getElementById('formSesiAbsensi');
-    const displayDurasi = document.getElementById('displayDurasi');
-    const toastMsg = document.getElementById('toastMsg');
-    const toastText = document.getElementById('toastText');
+    function openLogoutModal() {
+      document.getElementById('logoutModal').classList.remove('hidden');
+    }
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const matkul = document.getElementById('mataKuliah').value;
-      const durasi = document.getElementById('waktuAbsensi').value;
-      const ruang = document.getElementById('ruangKelas').value;
+    function closeLogoutModal() {
+      document.getElementById('logoutModal').classList.add('hidden');
+    }
 
-      if (durasi) {
-        displayDurasi.textContent = durasi;
+    // =========================================================================
+    // 3. TANGGAL INDONESIA & JAM WIB REAL-TIME
+    // =========================================================================
+    const hariIndo = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', "Ju'mat", 'Sabtu'];
+    const bulanIndo = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    function formatTanggalIndo(dateObj) {
+      const hari = hariIndo[dateObj.getDay()];
+      const tgl = String(dateObj.getDate()).padStart(2, '0');
+      const bln = bulanIndo[dateObj.getMonth()];
+      const thn = dateObj.getFullYear();
+      return `${hari}, ${tgl} ${bln} ${thn}`;
+    }
+
+    const now = new Date();
+    const isoToday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const hiddenDatePicker = document.getElementById('hiddenDatePicker');
+    const inputTanggal = document.getElementById('inputTanggal');
+
+    hiddenDatePicker.value = isoToday;
+    inputTanggal.value = isoToday;
+    document.getElementById('tanggalCardText').textContent = formatTanggalIndo(now);
+    document.getElementById('tanggalFormText').textContent = formatTanggalIndo(now);
+
+    document.getElementById('dateDisplayBtn').addEventListener('click', () => {
+      if (hiddenDatePicker.showPicker) {
+        hiddenDatePicker.showPicker();
+      } else {
+        hiddenDatePicker.click();
+      }
+    });
+
+    hiddenDatePicker.addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const picked = new Date(e.target.value + 'T00:00:00');
+      document.getElementById('tanggalFormText').textContent = formatTanggalIndo(picked);
+      inputTanggal.value = e.target.value;
+    });
+
+    function updateJamWib() {
+      const d = new Date();
+      const text = `${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')} WIB`;
+      document.getElementById('jamCardText').textContent = text;
+      document.getElementById('jamFormText').textContent = text;
+    }
+    updateJamWib();
+    setInterval(updateJamWib, 10000);
+
+    // =========================================================================
+    // 4. PERPINDAHAN TAMPILAN JADWAL <-> FORM SESI
+    // =========================================================================
+    const viewJadwal = document.getElementById('viewJadwal');
+    const viewFormSesi = document.getElementById('viewFormSesi');
+
+    function showJadwalView() {
+      viewFormSesi.classList.add('hidden');
+      viewJadwal.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCustomSelectValue(targetInputId, value) {
+      const wrapper = document.querySelector(`.custom-select[data-target="${targetInputId}"]`);
+      if (!wrapper) return;
+      const hiddenInput = document.getElementById(targetInputId);
+      const label = wrapper.querySelector('.selected-label');
+      const trigger = wrapper.querySelector('.raymoo-select-trigger');
+
+      if (!value) {
+        hiddenInput.value = '';
+        label.textContent = wrapper.dataset.placeholder || '';
+        trigger.classList.remove('text-slate-800', 'font-medium');
+        trigger.classList.add('text-slate-400');
+        return;
       }
 
-      toastText.textContent = `Sesi ${matkul} (${ruang}) dibuka selama ${durasi} menit.`;
-      toastMsg.classList.add('show');
-      setTimeout(() => {
-        toastMsg.classList.remove('show');
-      }, 3500);
+      hiddenInput.value = value;
+      label.textContent = value;
+      trigger.classList.remove('text-slate-400');
+      trigger.classList.add('text-slate-800', 'font-medium');
+    }
+
+    function openFormFromSchedule(row) {
+      setCustomSelectValue('inputTingkatan1', selectedTingkatKey);
+      setCustomSelectValue('inputTingkatan2', '-');
+      setCustomSelectValue('inputMataKuliah', row.mk);
+      setCustomSelectValue('inputJadwal', row.jam);
+      setCustomSelectValue('inputRuangKelas', row.ruang);
+      setCustomSelectValue('inputWaktuAbsensi', '');
+      document.getElementById('statWaktuAngka').textContent = '-';
+      document.getElementById('statWaktuCountdown').textContent = '-12:00';
+
+      viewJadwal.classList.add('hidden');
+      viewFormSesi.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnKembaliJadwal').addEventListener('click', showJadwalView);
+
+    // Klik menu "Beranda" di sidebar mengembalikan tampilan ke Jadwal jika Form sedang terbuka
+    document.getElementById('navBeranda').addEventListener('click', (e) => {
+      if (!viewFormSesi.classList.contains('hidden')) {
+        e.preventDefault();
+        showJadwalView();
+      }
     });
 
-    function handleLogout(e) {
-      e.preventDefault();
-      if (confirm('Apakah Anda yakin ingin keluar dari akun Dosen?')) {
-        window.location.href = '/login';
+    // =========================================================================
+    // 5. RENDER TABEL JADWAL & FILTER TINGKAT
+    // =========================================================================
+    const jadwalRowsContainer = document.getElementById('jadwalRowsContainer');
+    const hasBackendKelas = {{ 'true' if kelas_hari_ini is defined else 'false' }};
+
+    function renderJadwalTable(tingkatKey) {
+      const rows = JADWAL_DATA[tingkatKey] || [];
+      jadwalRowsContainer.innerHTML = '';
+
+      if (!hasBackendKelas) {
+        const hariIni = hariIndo[new Date().getDay()];
+        const jumlahHariIni = rows.filter((r) => r.hari === hariIni).length;
+        document.getElementById('kelasHariIniCount').textContent = jumlahHariIni;
+      }
+
+      if (rows.length === 0) {
+        jadwalRowsContainer.innerHTML = '<div class="py-8 text-center text-slate-400">Belum ada jadwal perkuliahan pada tingkatan ini.</div>';
+        return;
+      }
+
+      rows.forEach((row) => {
+        const item = document.createElement('div');
+        item.className = 'grid grid-cols-12 items-center px-5 py-3 hover:bg-[#F4F7FF] transition cursor-pointer';
+        item.title = `Klik untuk membuka sesi absensi ${row.mk}`;
+
+        const colHari = document.createElement('div');
+        colHari.className = 'col-span-2 flex justify-center';
+        const btnHari = document.createElement('button');
+        btnHari.type = 'button';
+        btnHari.textContent = row.hari;
+        btnHari.className = 'min-w-[86px] bg-[#D2DDFA] hover:bg-[#B8CBFF] text-slate-800 text-xs font-medium px-4 py-1 rounded-md transition cursor-pointer';
+        btnHari.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openFormFromSchedule(row);
+        });
+        colHari.appendChild(btnHari);
+
+        const colSks = document.createElement('div');
+        colSks.className = 'col-span-1 text-center font-medium';
+        colSks.textContent = row.sks;
+
+        const colMk = document.createElement('div');
+        colMk.className = 'col-span-4 pl-6 pr-2 truncate';
+        colMk.textContent = row.mk;
+
+        const colJam = document.createElement('div');
+        colJam.className = 'col-span-3 text-center';
+        colJam.textContent = row.jam;
+
+        const colRuang = document.createElement('div');
+        colRuang.className = 'col-span-2 text-center';
+        colRuang.textContent = row.ruang;
+
+        item.append(colHari, colSks, colMk, colJam, colRuang);
+        item.addEventListener('click', () => openFormFromSchedule(row));
+        jadwalRowsContainer.appendChild(item);
+      });
+    }
+
+    renderJadwalTable(selectedTingkatKey);
+
+    // Dropdown Filter Tingkat di View 1
+    const filterTingkatBtn = document.getElementById('filterTingkatBtn');
+    const filterTingkatMenu = document.getElementById('filterTingkatMenu');
+    const filterTingkatChevron = document.getElementById('filterTingkatChevron');
+    const filterTingkatLabel = document.getElementById('filterTingkatLabel');
+
+    filterTingkatBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAllDropdowns();
+      const isHidden = filterTingkatMenu.classList.contains('hidden');
+      filterTingkatMenu.classList.toggle('hidden', !isHidden);
+      filterTingkatChevron.classList.toggle('rotate-180', isHidden);
+    });
+
+    document.querySelectorAll('.tingkat-filter-opt').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        selectedTingkatKey = opt.dataset.key;
+        filterTingkatLabel.textContent = opt.dataset.short;
+        filterTingkatMenu.classList.add('hidden');
+        filterTingkatChevron.classList.remove('rotate-180');
+        renderJadwalTable(selectedTingkatKey);
+      });
+    });
+
+    // =========================================================================
+    // 6. CUSTOM DROPDOWN FORM SESI (VIEW 2)
+    // =========================================================================
+    const allSelects = document.querySelectorAll('.custom-select');
+
+    function closeAllDropdowns(except = null) {
+      allSelects.forEach((sel) => {
+        if (sel !== except) {
+          sel.querySelector('.raymoo-dropdown-menu').classList.add('hidden');
+          sel.querySelector('.chevron-icon').classList.remove('rotate-180');
+        }
+      });
+      if (except !== 'filterTingkat') {
+        filterTingkatMenu.classList.add('hidden');
+        filterTingkatChevron.classList.remove('rotate-180');
       }
     }
+
+    allSelects.forEach((sel) => {
+      const trigger = sel.querySelector('.raymoo-select-trigger');
+      const menu = sel.querySelector('.raymoo-dropdown-menu');
+      const label = sel.querySelector('.selected-label');
+      const chevron = sel.querySelector('.chevron-icon');
+      const hiddenInput = document.getElementById(sel.dataset.target);
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = menu.classList.contains('hidden');
+        closeAllDropdowns(sel);
+        menu.classList.toggle('hidden', !isHidden);
+        chevron.classList.toggle('rotate-180', isHidden);
+      });
+
+      sel.querySelectorAll('.raymoo-option').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          const val = opt.dataset.value;
+          label.textContent = val;
+          trigger.classList.remove('text-slate-400');
+          trigger.classList.add('text-slate-800', 'font-medium');
+          if (hiddenInput) hiddenInput.value = val;
+
+          if (sel.dataset.syncStat === 'waktu' && opt.dataset.minutes) {
+            document.getElementById('statWaktuAngka').textContent = opt.dataset.minutes;
+            document.getElementById('statWaktuCountdown').textContent = `-${opt.dataset.minutes}:00`;
+          }
+
+          menu.classList.add('hidden');
+          chevron.classList.remove('rotate-180');
+        });
+      });
+    });
+
+    document.addEventListener('click', () => closeAllDropdowns());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+        closeLogoutModal();
+      }
+    });
+
+    // =========================================================================
+    // 7. VALIDASI RINGAN SEBELUM SUBMIT FORM
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toastInfo');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    document.getElementById('formSesiAbsensi').addEventListener('submit', (e) => {
+      const mk = document.getElementById('inputMataKuliah').value;
+      const jadwal = document.getElementById('inputJadwal').value;
+      const waktu = document.getElementById('inputWaktuAbsensi').value;
+      const ruang = document.getElementById('inputRuangKelas').value;
+
+      if (!mk || !jadwal || !waktu || !ruang) {
+        e.preventDefault();
+        showToast('Lengkapi Mata Kuliah, Jadwal, Waktu Absensi, dan Ruang Kelas terlebih dahulu.');
+      }
+    });
   </script>
 </body>
 </html>
