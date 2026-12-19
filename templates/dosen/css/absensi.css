@@ -1,0 +1,480 @@
+/* ==========================================================================
+   RAYMOO - Halaman Absensi & Verifikasi Laporan Kendala
+   ========================================================================== */
+
+.filter-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* Date Picker Trigger & Calendar Popup */
+.date-picker-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.date-trigger-btn {
+  width: 100%;
+  height: var(--control-height);
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-control);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.date-trigger-btn:hover,
+.date-trigger-btn:focus-visible {
+  border-color: var(--navy-mid);
+  background-color: #fbfdff;
+  outline: none;
+}
+
+.calendar-popup {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 296px;
+  background-color: var(--bg-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+  border: 1.5px solid var(--card-blue-border);
+  padding: 16px;
+  z-index: 250;
+  display: none;
+}
+
+.calendar-popup.open {
+  display: block;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.calendar-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.cal-nav-btn {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--border-light);
+  background: var(--bg-white);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--navy-dark);
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.cal-nav-btn:hover {
+  background-color: var(--navy-mid);
+  border-color: var(--navy-mid);
+  color: var(--text-white);
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 4px;
+}
+
+.calendar-weekdays span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 6px;
+}
+
+.cal-day {
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cal-day:hover:not(.empty) {
+  background-color: var(--navy-soft);
+  color: var(--navy-mid);
+}
+
+.cal-day.selected {
+  background-color: var(--navy-mid);
+  color: var(--text-white);
+  font-weight: 700;
+}
+
+.cal-day.empty {
+  cursor: default;
+}
+
+.calendar-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-reset-date {
+  background: transparent;
+  border: none;
+  color: var(--navy-mid);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-reset-date:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   KONTROL INTERAKTIF TABEL ABSENSI (CHECKBOX, BADGE, DROPDOWN AKSI)
+   ========================================================================== */
+.attendance-checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.attendance-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--navy-mid);
+  border-radius: 6px;
+  background-color: var(--bg-white);
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+}
+
+.attendance-checkbox:hover {
+  background-color: var(--navy-soft);
+  transform: scale(1.06);
+}
+
+.attendance-checkbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(9, 49, 125, 0.28);
+}
+
+.attendance-checkbox:checked {
+  background-color: var(--status-success);
+  border-color: var(--status-success);
+}
+
+.attendance-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 11px;
+  border: solid #ffffff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+/* Status Badge & Indikator Kendala */
+.status-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-white);
+}
+
+.status-badge.sukses {
+  background-color: var(--status-success);
+}
+
+.status-badge.gagal {
+  background-color: var(--status-danger);
+}
+
+.kendala-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--status-warning);
+  background-color: var(--status-warning-soft);
+  border: 1px solid #fcd34d;
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+/* Dropdown Aksi Tabel */
+.action-select {
+  height: 36px;
+  min-width: 158px;
+  padding: 0 30px 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-control);
+  background-color: var(--bg-white);
+  color: var(--navy-dark);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2309317d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  transition: var(--transition);
+}
+
+.action-select.is-detected {
+  border-color: var(--status-success);
+  background-color: #f0fdf4;
+  color: #166534;
+}
+
+.action-select.is-not-detected {
+  border-color: var(--status-danger);
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+.action-select:hover {
+  filter: brightness(0.97);
+}
+
+.action-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(9, 49, 125, 0.22);
+}
+
+/* ==========================================================================
+   MODAL VERIFIKASI ABSENSI & LAPORAN KENDALA
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 17, 79, 0.52);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 500;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-dropdown);
+  border: 1.5px solid var(--card-blue-border);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px solid var(--border-light);
+}
+
+.modal-header h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-white);
+  font-size: 20px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.modal-close-btn:hover {
+  background-color: var(--status-danger-soft);
+  color: var(--status-danger);
+  border-color: #fca5a5;
+}
+
+.modal-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.modal-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  padding: 9px 12px;
+  background-color: #f8faff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+}
+
+.modal-detail-row span:first-child {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.modal-detail-row span:last-child {
+  color: var(--navy-dark);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Box Laporan Kendala & Foto Bukti */
+.kendala-evidence-box {
+  background-color: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.kendala-evidence-box h4 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 8px;
+}
+
+.kendala-meta {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.evidence-photo-frame {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid #e2e8f0;
+  background: #0f172a;
+}
+
+.evidence-photo-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.no-evidence-note {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* Panel Verifikasi Dosen di Modal */
+.modal-verify-panel {
+  background-color: #eef3ff;
+  border: 1.5px solid var(--card-blue-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-verify-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy-dark);
+  cursor: pointer;
+}
+
+.modal-verify-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-verify-status-row label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy-dark);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 992px) {
+  .filter-toolbar {
+    grid-template-columns: 1fr;
+  }
+}

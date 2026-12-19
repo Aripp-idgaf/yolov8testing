@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Mahasiswa - GRAYMOO Absensi Dosen</title>
-  <link rel="stylesheet" href="/dosen/beranda.css" />
+  <title>Data Mahasiswa - RAYMOO Absensi Dosen</title>
+  <link rel="stylesheet" href="/dosen/assets/css/global.css" />
+  <link rel="stylesheet" href="/dosen/assets/css/data_mahasiswa.css" />
 </head>
 <body>
 
-  <!-- ================= SIDEBAR (KONSISTEN DENGAN TINGKAT 1) ================= -->
+  <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar" id="sidebar">
     <div>
       <a href="/dosen/beranda" class="sidebar-brand">
@@ -64,12 +65,11 @@
     </div>
   </aside>
 
-  <!-- ================= MAIN CONTENT (TINGKAT 2: DATA MAHASISWA) ================= -->
+  <!-- ================= MAIN CONTENT ================= -->
   <main class="main-wrapper">
-    <!-- Topbar -->
     <header class="topbar">
       <button class="menu-toggle" id="toggleSidebar" aria-label="Toggle Menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
           <line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/>
           <line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round"/>
@@ -77,13 +77,13 @@
       </button>
       <div class="page-header-text">
         <h1>Data Mahasiswa</h1>
-        <p>Daftar identitas dan data registrasi wajah mahasiswa</p>
+        <p>Daftar identitas dan data registrasi wajah mahasiswa yang diampu</p>
       </div>
     </header>
 
-    <!-- 4 Kartu Ringkasan -->
-    <section class="stats-grid-4">
-      <div class="stat-card grey">
+    <!-- 3 Kartu Ringkasan Seragam (Tanpa Kartu Admin & Tanpa Delta) -->
+    <section class="stats-grid-3">
+      <div class="stat-card cream">
         <div class="stat-top">
           <div class="stat-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -93,27 +93,27 @@
           <span class="stat-title">Total Mahasiswa</span>
         </div>
         <div class="stat-value-wrap">
-          <div class="stat-value">45</div>
-          <div class="stat-trend">Terdaftar aktif</div>
+          <div class="stat-value" id="statTotalMahasiswa">16</div>
+          <div class="stat-sub">Mahasiswa terdaftar diampu</div>
         </div>
       </div>
 
-      <div class="stat-card white">
+      <div class="stat-card blue">
         <div class="stat-top">
           <div class="stat-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <span class="stat-title">Wajah Terverifikasi</span>
+          <span class="stat-title">Mahasiswa Hadir</span>
         </div>
         <div class="stat-value-wrap">
-          <div class="stat-value">38</div>
-          <div class="stat-trend">Data biometrik siap</div>
+          <div class="stat-value" id="statMahasiswaHadir">12</div>
+          <div class="stat-sub">Tercatat hadir pada sesi aktif</div>
         </div>
       </div>
 
-      <div class="stat-card grey">
+      <div class="stat-card cream">
         <div class="stat-top">
           <div class="stat-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -121,32 +121,16 @@
               <path d="M6 12v5c3 3 9 3 12 0v-5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <span class="stat-title">Program Study</span>
+          <span class="stat-title">Program Studi</span>
         </div>
         <div class="stat-value-wrap">
-          <div class="stat-value">4</div>
-          <div class="stat-trend">Total Program Study</div>
-        </div>
-      </div>
-
-      <div class="stat-card white">
-        <div class="stat-top">
-          <div class="stat-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round"/>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            </svg>
-          </div>
-          <span class="stat-title">Total Tingkatan</span>
-        </div>
-        <div class="stat-value-wrap">
-          <div class="stat-value">4</div>
-          <div class="stat-trend">Tingkat 1 – Tingkat 4</div>
+          <div class="stat-value" id="statTotalProdi">4</div>
+          <div class="stat-sub">Program studi yang diampu</div>
         </div>
       </div>
     </section>
 
-    <!-- Toolbar Pencarian & Filter -->
+    <!-- Toolbar Pencarian, Program Studi, & Filter ke-3: Tingkatan -->
     <section class="filter-toolbar">
       <div class="search-box">
         <span class="search-icon">
@@ -159,158 +143,64 @@
           type="text"
           id="searchMahasiswa"
           class="search-input"
-          placeholder="Cari data berdasarkan nama, nim, email"
+          placeholder="Cari data berdasarkan nama atau NIM"
         />
       </div>
 
       <div class="select-wrapper">
-        <select id="filterProdi" class="form-select">
-          <option value="">Semua Program Study</option>
+        <select id="filterProdi" class="form-select" aria-label="Filter Program Studi">
+          <option value="">Semua Program Studi</option>
           <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
-          <option value="Manajemen Retail">Manajemen Retail</option>
           <option value="Statistika">Statistika</option>
           <option value="Sains Aktuaria">Sains Aktuaria</option>
+          <option value="Manajemen Retail">Manajemen Retail</option>
         </select>
         <span class="select-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
       </div>
 
       <div class="select-wrapper">
-        <select id="filterTingkatan" class="form-select">
+        <select id="filterTingkatan" class="form-select" aria-label="Filter Tingkatan">
           <option value="">Semua Tingkatan</option>
-          <option value="Tingkat 1">Tingkat 1</option>
-          <option value="Tingkat 2">Tingkat 2</option>
-          <option value="Tingkat 3">Tingkat 3</option>
-          <option value="Tingkat 4">Tingkat 4</option>
+          <option value="1">Tingkat 1</option>
+          <option value="2">Tingkat 2</option>
+          <option value="3">Tingkat 3</option>
+          <option value="4">Tingkat 4</option>
         </select>
         <span class="select-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
       </div>
     </section>
 
-    <!-- Tabel Data Mahasiswa -->
-    <section class="table-card">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th style="width: 60px;">No</th>
-            <th>Nama</th>
-            <th>NIM</th>
-            <th>Prodi</th>
-            <th>Email</th>
-            <th class="text-center" style="width: 80px;">Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tabelMahasiswaBody">
-          <!-- Diisi otomatis melalui JavaScript sesuai data desain PDF -->
-        </tbody>
-      </table>
-
-      <!-- Pagination -->
-      <div class="pagination-bar">
-        <button class="page-btn" type="button" aria-label="Halaman Sebelumnya">&lt;</button>
-        <button class="page-btn active" type="button">1</button>
-        <button class="page-btn" type="button">2</button>
-        <button class="page-btn" type="button">3</button>
-        <button class="page-btn" type="button">4</button>
-        <button class="page-btn" type="button">5</button>
-        <button class="page-btn" type="button" aria-label="Halaman Berikutnya">&gt;</button>
+    <!-- Tabel Data Mahasiswa (Tanpa Kolom Email) -->
+    <section class="surface-card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 6%;">No</th>
+              <th style="width: 28%;">Nama</th>
+              <th style="width: 18%;">NIM</th>
+              <th style="width: 28%;">Program Studi</th>
+              <th class="text-center" style="width: 12%;">Tingkatan</th>
+              <th class="text-center" style="width: 8%;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelMahasiswaBody"></tbody>
+        </table>
       </div>
+      <div class="pagination-bar" id="paginationMahasiswa"></div>
     </section>
   </main>
 
-  <script>
-    // Toggle Sidebar
-    const sidebar = document.getElementById('sidebar');
-    document.getElementById('toggleSidebar').addEventListener('click', () => {
-      sidebar.classList.toggle('collapsed');
-    });
-
-    // Data Mahasiswa sesuai desain PDF (Halaman 1 & 15)
-    const daftarMahasiswa = [
-      { nama: 'Gavra Darius Ulul Albab', nim: 'A32787348738', prodi: 'Rekayasa Perangkat Lunak', tingkatan: 'Tingkat 1', email: 'gavra.darius@gmail.com' },
-      { nama: 'Bunga Safitri Puristiana', nim: '0493949932', prodi: 'Rekayasa Perangkat Lunak', tingkatan: 'Tingkat 1', email: 'bunga.safitri@gmail.com' },
-      { nama: 'Halena Azalia Mirabel', nim: '0493949933', prodi: 'Manajemen Retail', tingkatan: 'Tingkat 2', email: 'halena@gmail.com' },
-      { nama: 'Salmaa Nurul Qolbi', nim: '0493949934', prodi: 'Statistika', tingkatan: 'Tingkat 1', email: 'salmaa.nurul@gmail.com' },
-      { nama: 'Salma Nurul', nim: '0493949935', prodi: 'Sains Aktuaria', tingkatan: 'Tingkat 3', email: 'salma.aktuaria@gmail.com' },
-      { nama: 'Januar Arif Wicaksono', nim: '0493949936', prodi: 'Manajemen Retail', tingkatan: 'Tingkat 2', email: 'januar.arif@gmail.com' },
-      { nama: 'Zaky Choirul Alfan', nim: '0493949937', prodi: 'Statistika', tingkatan: 'Tingkat 4', email: 'zaky.choirul@gmail.com' },
-      { nama: 'Cokro', nim: '0493949938', prodi: 'Rekayasa Perangkat Lunak', tingkatan: 'Tingkat 1', email: 'cokro.rpl@gmail.com' }
-    ];
-
-    const tbody = document.getElementById('tabelMahasiswaBody');
-    const searchInput = document.getElementById('searchMahasiswa');
-    const filterProdi = document.getElementById('filterProdi');
-    const filterTingkatan = document.getElementById('filterTingkatan');
-
-    function renderTabel() {
-      const keyword = searchInput.value.toLowerCase().trim();
-      const prodiVal = filterProdi.value;
-      const tingkatVal = filterTingkatan.value;
-
-      const filtered = daftarMahasiswa.filter((mhs) => {
-        const matchKeyword =
-          mhs.nama.toLowerCase().includes(keyword) ||
-          mhs.nim.toLowerCase().includes(keyword) ||
-          mhs.email.toLowerCase().includes(keyword);
-        const matchProdi = prodiVal === '' || mhs.prodi === prodiVal;
-        const matchTingkat = tingkatVal === '' || mhs.tingkatan === tingkatVal;
-        return matchKeyword && matchProdi && matchTingkat;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" class="text-center" style="padding: 28px; color: #9ca3af;">
-              Data mahasiswa tidak ditemukan.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = filtered
-        .map((mhs, idx) => {
-          const detailUrl = `/dosen/detail_data_mahasiswa?nama=${encodeURIComponent(mhs.nama)}&nim=${encodeURIComponent(mhs.nim)}&prodi=${encodeURIComponent(mhs.prodi)}&tingkatan=${encodeURIComponent(mhs.tingkatan)}`;
-          return `
-            <tr onclick="window.location.href='${detailUrl}'" style="cursor: pointer;" title="Klik untuk melihat detail ${mhs.nama}">
-              <td>${idx + 1}</td>
-              <td style="font-weight: 500;">${mhs.nama}</td>
-              <td>${mhs.nim}</td>
-              <td>${mhs.prodi}</td>
-              <td>${mhs.email}</td>
-              <td class="text-center">
-                <a href="${detailUrl}" class="btn-action-arrow" title="Lihat Detail ${mhs.nama}">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <polyline points="9 18 15 12 9 6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </a>
-              </td>
-            </tr>
-          `;
-        })
-        .join('');
-    }
-
-    searchInput.addEventListener('input', renderTabel);
-    filterProdi.addEventListener('change', renderTabel);
-    filterTingkatan.addEventListener('change', renderTabel);
-
-    // Render awal saat halaman dibuka
-    renderTabel();
-
-    function handleLogout(e) {
-      e.preventDefault();
-      if (confirm('Apakah Anda yakin ingin keluar dari akun Dosen?')) {
-        window.location.href = '/login';
-      }
-    }
-  </script>
+  <script src="/dosen/assets/js/data_dummy.js"></script>
+  <script src="/dosen/assets/js/layout.js"></script>
+  <script src="/dosen/assets/js/data_mahasiswa.js"></script>
 </body>
 </html>

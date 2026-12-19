@@ -196,9 +196,9 @@ def dosen_beranda():
     }
     return render_template('dosen/beranda.html', active_page='beranda', stats=stats)
 
-@app.route('/dosen/beranda.css')
-def dosen_css():
-    return send_from_directory('templates/dosen', 'beranda.css')
+@app.route('/dosen/assets/<path:filename>')
+def dosen_assets(filename):
+    return send_from_directory('templates/dosen', filename)
 
 @app.route('/dosen/data_mahasiswa')
 def dosen_data_mahasiswa():

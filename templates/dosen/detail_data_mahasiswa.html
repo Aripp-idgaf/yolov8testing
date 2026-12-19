@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detail Mahasiswa - GRAYMOO Absensi Dosen</title>
-  <link rel="stylesheet" href="/dosen/beranda.css" />
+  <title>Detail Data Mahasiswa - RAYMOO Absensi Dosen</title>
+  <link rel="stylesheet" href="/dosen/assets/css/global.css" />
+  <link rel="stylesheet" href="/dosen/assets/css/detail_data_mahasiswa.css" />
 </head>
 <body>
 
-  <!-- ================= SIDEBAR (KONSISTEN DENGAN TINGKAT 1) ================= -->
+  <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar" id="sidebar">
     <div>
       <a href="/dosen/beranda" class="sidebar-brand">
@@ -64,148 +65,120 @@
     </div>
   </aside>
 
-  <!-- ================= MAIN CONTENT (DETAIL MAHASISWA) ================= -->
+  <!-- ================= MAIN CONTENT ================= -->
   <main class="main-wrapper">
-    <!-- Topbar dengan tombol kembali ke Data Mahasiswa -->
-    <header class="topbar" style="align-items: center;">
+    <header class="topbar">
       <button class="menu-toggle" id="toggleSidebar" aria-label="Toggle Menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
           <line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/>
           <line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round"/>
         </svg>
       </button>
 
-      <a href="/dosen/data_mahasiswa" class="back-link-btn" title="Kembali ke Daftar Mahasiswa">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <a href="/dosen/data_mahasiswa" class="back-link-btn" title="Kembali ke Data Mahasiswa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
           <polyline points="15 18 9 12 15 6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
 
       <div class="page-header-text">
-        <h1>Data Mahasiswa</h1>
-        <p>Detail profil dan sampel foto pengenalan wajah</p>
+        <h1>Detail Data Mahasiswa</h1>
+        <p>Informasi profil dan referensi foto registrasi wajah mahasiswa</p>
       </div>
     </header>
 
-    <!-- Kartu Detail Mahasiswa (Sesuai PDF Halaman 1) -->
     <section class="detail-student-card">
-      <!-- Kiri: 3 Foto Registrasi Wajah (Depan, Samping Kanan, Samping Kiri) -->
+      <!-- 3 Foto Registrasi Wajah -->
       <div class="photo-gallery-grid">
-        <!-- Foto Utama Tampak Depan -->
         <div class="photo-box main-front">
-          <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
-            <rect width="300" height="400" fill="#0b46d9"/>
-            <!-- Kerudung & Bahu -->
-            <path d="M55 320 C55 265, 245 265, 245 320 L265 400 L35 400 Z" fill="#111827"/>
-            <path d="M75 335 C95 315, 205 315, 225 335 L245 400 L55 400 Z" fill="#ffffff"/>
-            <path d="M88 155 C88 95, 212 95, 212 155 L224 295 C200 315, 100 315, 76 295 Z" fill="#111827"/>
-            <!-- Wajah Depan -->
-            <ellipse cx="150" cy="175" rx="46" ry="58" fill="#f7d3ba"/>
-            <!-- Mata & Senyum -->
-            <circle cx="133" cy="168" r="4" fill="#1f2937"/>
-            <circle cx="167" cy="168" r="4" fill="#1f2937"/>
-            <path d="M138 196 Q150 206 162 196" stroke="#b45345" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <svg viewBox="0 0 260 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="260" height="360" fill="#0B46D9"/>
+            <path d="M52 360C52 308 86 276 130 276C174 276 208 308 208 360H52Z" fill="#1E293B"/>
+            <path d="M108 276L130 322L152 276H108Z" fill="#F8FAFC"/>
+            <path d="M126 286H134L137 338L130 346L123 338L126 286Z" fill="#0F172A"/>
+            <rect x="114" y="232" width="32" height="48" rx="14" fill="#F1C29B"/>
+            <ellipse cx="130" cy="176" rx="54" ry="68" fill="#F6CCA8"/>
+            <path d="M74 166C74 114 98 92 130 92C162 92 186 114 186 166C184 134 166 122 142 122C116 122 92 132 74 166Z" fill="#1E1B18"/>
+            <circle cx="108" cy="172" r="5" fill="#1E1B18"/>
+            <circle cx="152" cy="172" r="5" fill="#1E1B18"/>
+            <path d="M114 210C122 217 138 217 146 210" stroke="#9A5B4A" stroke-width="3.5" stroke-linecap="round"/>
           </svg>
           <span class="photo-badge">Tampak Depan</span>
         </div>
 
-        <!-- Foto Samping Kanan -->
         <div class="photo-box">
-          <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
-            <rect width="220" height="200" fill="#0b46d9"/>
-            <path d="M40 165 C55 135, 145 135, 165 165 L180 200 L30 200 Z" fill="#ffffff"/>
-            <path d="M62 85 C62 35, 148 35, 152 85 L155 165 L58 165 Z" fill="#111827"/>
-            <!-- Profil Wajah Menghadap Kanan -->
-            <path d="M128 65 C148 68, 155 88, 158 98 L152 103 L154 115 C150 125, 136 128, 124 124 Z" fill="#f7d3ba"/>
-            <circle cx="144" cy="88" r="3" fill="#1f2937"/>
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="180" height="180" fill="#0B46D9"/>
+            <path d="M36 180C36 146 60 126 92 126C124 126 148 146 148 180H36Z" fill="#1E293B"/>
+            <rect x="80" y="98" width="22" height="32" rx="10" fill="#F1C29B"/>
+            <ellipse cx="86" cy="72" rx="34" ry="42" fill="#F6CCA8"/>
+            <path d="M54 66C54 36 72 22 94 22C116 22 126 42 122 76C116 54 102 44 82 44C68 44 58 52 54 66Z" fill="#1E1B18"/>
+            <circle cx="72" cy="70" r="3.5" fill="#1E1B18"/>
+            <path d="M68 92C74 96 82 96 88 92" stroke="#9A5B4A" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
-          <span class="photo-badge">Samping Kanan</span>
+          <span class="photo-badge">Tampak Kiri</span>
         </div>
 
-        <!-- Foto Samping Kiri -->
         <div class="photo-box">
-          <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
-            <rect width="220" height="200" fill="#0b46d9"/>
-            <path d="M55 165 C75 135, 165 135, 180 165 L190 200 L40 200 Z" fill="#ffffff"/>
-            <path d="M68 85 C72 35, 158 35, 158 85 L162 165 L65 165 Z" fill="#111827"/>
-            <!-- Profil Wajah Menghadap Kiri -->
-            <path d="M92 65 C72 68, 65 88, 62 98 L68 103 L66 115 C70 125, 84 128, 96 124 Z" fill="#f7d3ba"/>
-            <circle cx="76" cy="88" r="3" fill="#1f2937"/>
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="180" height="180" fill="#0B46D9"/>
+            <path d="M32 180C32 146 56 126 88 126C120 126 144 146 144 180H32Z" fill="#1E293B"/>
+            <rect x="78" y="98" width="22" height="32" rx="10" fill="#F1C29B"/>
+            <ellipse cx="94" cy="72" rx="34" ry="42" fill="#F6CCA8"/>
+            <path d="M58 76C54 42 64 22 86 22C108 22 126 36 126 66C122 52 112 44 98 44C78 44 64 54 58 76Z" fill="#1E1B18"/>
+            <circle cx="108" cy="70" r="3.5" fill="#1E1B18"/>
+            <path d="M92 92C98 96 106 96 112 92" stroke="#9A5B4A" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
-          <span class="photo-badge">Samping Kiri</span>
+          <span class="photo-badge">Tampak Kanan</span>
         </div>
       </div>
 
-      <!-- Kanan: Biodata Lengkap Mahasiswa -->
+      <!-- Biodata Tanpa Email -->
       <div class="student-bio-info">
-        <h2 class="student-fullname" id="detailNama">Gavra Darius Ulul Albab</h2>
+        <h2 class="student-fullname" id="detailNama">-</h2>
 
-        <!-- NIM -->
         <div class="bio-item">
           <div class="bio-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-              <rect x="2" y="5" width="20" height="14" rx="2"/>
-              <line x1="2" y1="10" x2="22" y2="10"/>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-2 7h4c0-1.3-1.3-2-2-2s-2 .7-2 2zm8-6v1.5h6V10h-6zm0 3.5V15h4v-1.5h-4z"/>
             </svg>
           </div>
           <div class="bio-text-group">
-            <span class="bio-label">NIM</span>
-            <span class="bio-value" id="detailNim">A32787348738</span>
+            <span class="bio-label">Nomor Induk Mahasiswa (NIM)</span>
+            <span class="bio-value" id="detailNim">-</span>
           </div>
         </div>
 
-        <!-- Program Studi -->
         <div class="bio-item">
           <div class="bio-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M6 12v5c3 3 9 3 12 0v-5" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm-7 9.18v4L12 19l7-3.82v-4L12 15l-7-3.82z"/>
             </svg>
           </div>
           <div class="bio-text-group">
             <span class="bio-label">Program Studi</span>
-            <span class="bio-value" id="detailProdi">Rekayasa Perangkat Lunak</span>
+            <span class="bio-value" id="detailProdi">-</span>
           </div>
         </div>
 
-        <!-- Tingkatan -->
         <div class="bio-item">
           <div class="bio-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
             </svg>
           </div>
           <div class="bio-text-group">
             <span class="bio-label">Tingkatan</span>
-            <span class="bio-value" id="detailTingkatan">Tingkat 1</span>
+            <span class="bio-value" id="detailTingkatan">-</span>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <script>
-    // Toggle Sidebar
-    const sidebar = document.getElementById('sidebar');
-    document.getElementById('toggleSidebar').addEventListener('click', () => {
-      sidebar.classList.toggle('collapsed');
-    });
-
-    // Ambil data mahasiswa dari parameter URL saat diklik dari tabel data_mahasiswa
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('nama')) document.getElementById('detailNama').textContent = params.get('nama');
-    if (params.get('nim')) document.getElementById('detailNim').textContent = params.get('nim');
-    if (params.get('prodi')) document.getElementById('detailProdi').textContent = params.get('prodi');
-    if (params.get('tingkatan')) document.getElementById('detailTingkatan').textContent = params.get('tingkatan');
-
-    function handleLogout(e) {
-      e.preventDefault();
-      if (confirm('Apakah Anda yakin ingin keluar dari akun Dosen?')) {
-        window.location.href = '/login';
-      }
-    }
-  </script>
+  <script src="/dosen/assets/js/data_dummy.js"></script>
+  <script src="/dosen/assets/js/layout.js"></script>
+  <script src="/dosen/assets/js/detail_data_mahasiswa.js"></script>
 </body>
 </html>

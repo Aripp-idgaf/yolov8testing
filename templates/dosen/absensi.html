@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Absensi Mahasiswa - GRAYMOO Absensi Dosen</title>
-  <link rel="stylesheet" href="/dosen/beranda.css" />
+  <title>Data Absensi Mahasiswa - RAYMOO Absensi Dosen</title>
+  <link rel="stylesheet" href="/dosen/assets/css/global.css" />
+  <link rel="stylesheet" href="/dosen/assets/css/absensi.css" />
 </head>
 <body>
 
-  <!-- ================= SIDEBAR (KONSISTEN DENGAN TINGKAT 1 & 2) ================= -->
+  <!-- ================= SIDEBAR ================= -->
   <aside class="sidebar" id="sidebar">
     <div>
       <a href="/dosen/beranda" class="sidebar-brand">
@@ -64,12 +65,11 @@
     </div>
   </aside>
 
-  <!-- ================= MAIN CONTENT (TINGKAT 3: DATA ABSENSI MAHASISWA) ================= -->
+  <!-- ================= MAIN CONTENT ================= -->
   <main class="main-wrapper">
-    <!-- Topbar -->
     <header class="topbar">
       <button class="menu-toggle" id="toggleSidebar" aria-label="Toggle Menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <line x1="3" y1="6" x2="21" y2="6" stroke-linecap="round"/>
           <line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/>
           <line x1="3" y1="18" x2="21" y2="18" stroke-linecap="round"/>
@@ -77,13 +77,13 @@
       </button>
       <div class="page-header-text">
         <h1>Data Absensi Mahasiswa</h1>
-        <p>Rekap kehadiran dan laporan kendala deteksi wajah</p>
+        <p>Klik nama mahasiswa untuk memeriksa foto bukti laporan kendala dan memverifikasi kehadiran</p>
       </div>
     </header>
 
-    <!-- 3 Kartu Ringkasan Atas (Tinggi & Tata Letak Vertikal Seragam dengan Beranda & Data Mahasiswa) -->
+    <!-- 3 Kartu Ringkasan Seragam -->
     <section class="stats-grid-3">
-      <div class="stat-card grey">
+      <div class="stat-card cream">
         <div class="stat-top">
           <div class="stat-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -93,12 +93,12 @@
           <span class="stat-title">Total Mahasiswa</span>
         </div>
         <div class="stat-value-wrap">
-          <div class="stat-value">45</div>
-          <div class="stat-trend">Terdaftar aktif</div>
+          <div class="stat-value" id="statTotalMahasiswa">16</div>
+          <div class="stat-sub">Terdaftar aktif</div>
         </div>
       </div>
 
-      <div class="stat-card white">
+      <div class="stat-card blue">
         <div class="stat-top">
           <div class="stat-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -106,24 +106,32 @@
               <path d="M6 12v5c3 3 9 3 12 0v-5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <span class="stat-title">Program Study</span>
+          <span class="stat-title">Program Studi</span>
         </div>
         <div class="stat-value-wrap">
-          <div class="stat-value">4</div>
-          <div class="stat-trend">Total Program Study</div>
+          <div class="stat-value" id="statTotalProdi">4</div>
+          <div class="stat-sub">Total program studi</div>
         </div>
       </div>
 
-      <div class="date-display-card">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="17" rx="2"/>
-          <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/>
-        </svg>
-        <span id="headerActiveDate">Selasa, 10 November 2026</span>
+      <div class="stat-card white">
+        <div class="stat-top">
+          <div class="stat-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="4" width="18" height="17" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="stat-title">Tanggal Sesi</span>
+        </div>
+        <div class="stat-value-wrap">
+          <div class="stat-value date-value" id="headerActiveDate">Selasa, 10 November 2026</div>
+          <div class="stat-sub">Rekap kehadiran kelas</div>
+        </div>
       </div>
     </section>
 
-    <!-- Toolbar Pencarian, Program Studi & Kalender Tanggal -->
+    <!-- Toolbar Pencarian, Program Studi, & Kalender -->
     <section class="filter-toolbar">
       <div class="search-box">
         <span class="search-icon">
@@ -136,30 +144,29 @@
           type="text"
           id="searchAbsensi"
           class="search-input"
-          placeholder="Cari data berdasarkan nama, nim, email"
+          placeholder="Cari data berdasarkan nama atau NIM"
         />
       </div>
 
       <div class="select-wrapper">
-        <select id="filterProdiAbsensi" class="form-select">
-          <option value="">Semua Program Study</option>
+        <select id="filterProdiAbsensi" class="form-select" aria-label="Filter Program Studi">
+          <option value="">Semua Program Studi</option>
           <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
-          <option value="Manajemen Retail">Manajemen Retail</option>
           <option value="Statistika">Statistika</option>
           <option value="Sains Aktuaria">Sains Aktuaria</option>
+          <option value="Manajemen Retail">Manajemen Retail</option>
         </select>
         <span class="select-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
       </div>
 
-      <!-- Tombol & Popup Kalender -->
       <div class="date-picker-wrapper" id="datePickerWrapper">
         <button type="button" class="date-trigger-btn" id="dateTriggerBtn">
-          <span id="selectedDateLabel">cari berdasarkan tanggal</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <span id="selectedDateLabel">Cari berdasarkan tanggal</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="3" y="4" width="18" height="17" rx="2"/>
             <path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/>
           </svg>
@@ -176,50 +183,41 @@
           </div>
           <div class="calendar-days" id="calendarDaysGrid"></div>
           <div class="calendar-footer">
-            <span style="font-size: 11px; color: #9ca3af;">Pilih tanggal sesi</span>
+            <span style="font-size: 11px; color: #64748b;">Pilih tanggal sesi</span>
             <button type="button" class="btn-reset-date" id="resetDateBtn">Tampilkan Semua</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Tabel Data Absensi Mahasiswa -->
-    <section class="table-card">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th style="width: 60px;">No</th>
-            <th>Nama</th>
-            <th>NIM</th>
-            <th>Program Studi</th>
-            <th class="text-center">Status</th>
-            <th class="text-center" style="width: 80px;">Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tabelAbsensiBody">
-          <!-- Diisi melalui JavaScript -->
-        </tbody>
-      </table>
-
-      <!-- Pagination -->
-      <div class="pagination-bar">
-        <button class="page-btn" type="button" aria-label="Halaman Sebelumnya">&lt;</button>
-        <button class="page-btn active" type="button">1</button>
-        <button class="page-btn" type="button">2</button>
-        <button class="page-btn" type="button">3</button>
-        <button class="page-btn" type="button">4</button>
-        <button class="page-btn" type="button">5</button>
-        <button class="page-btn" type="button" aria-label="Halaman Berikutnya">&gt;</button>
+    <!-- Tabel Data Absensi -->
+    <section class="surface-card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 5%;">No</th>
+              <th style="width: 24%;">Nama</th>
+              <th style="width: 14%;">NIM</th>
+              <th style="width: 20%;">Program Studi</th>
+              <th class="text-center" style="width: 10%;">Kehadiran</th>
+              <th class="text-center" style="width: 13%;">Status</th>
+              <th class="text-center" style="width: 14%;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tabelAbsensiBody"></tbody>
+        </table>
       </div>
+      <div class="pagination-bar" id="paginationAbsensi"></div>
     </section>
   </main>
 
-  <!-- ================= MODAL DETAIL ABSENSI & LAPORAN KENDALA ================= -->
+  <!-- ================= MODAL VERIFIKASI ABSENSI & LAPORAN KENDALA ================= -->
   <div class="modal-overlay" id="detailModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>Detail Laporan Absensi</h3>
-        <button type="button" class="modal-close-btn" id="closeModalBtn">&times;</button>
+        <h3>Verifikasi Absensi & Laporan Kendala</h3>
+        <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Tutup">&times;</button>
       </div>
 
       <div class="modal-detail-list">
@@ -236,276 +234,46 @@
           <span id="modalProdi">-</span>
         </div>
         <div class="modal-detail-row">
-          <span>Tanggal & Waktu Scan</span>
+          <span>Tingkatan</span>
+          <span id="modalTingkatan">-</span>
+        </div>
+        <div class="modal-detail-row">
+          <span>Tanggal & Waktu</span>
           <span id="modalWaktu">-</span>
         </div>
-        <div class="modal-detail-row">
-          <span>Status Absensi</span>
-          <span id="modalStatusBadge">-</span>
-        </div>
-        <div class="modal-detail-row">
-          <span>Keterangan Sistem</span>
-          <span id="modalKeterangan">-</span>
+      </div>
+
+      <div id="modalKendalaContainer"></div>
+
+      <div class="modal-verify-panel">
+        <label class="modal-verify-check">
+          <input type="checkbox" class="attendance-checkbox" id="modalCheckHadir" />
+          <span>Tandai Kehadiran Sah (Centang Manual)</span>
+        </label>
+
+        <div class="modal-verify-status-row">
+          <label for="modalSelectAksi">Status Deteksi:</label>
+          <select id="modalSelectAksi" class="action-select">
+            <option value="Terdeteksi">Terdeteksi</option>
+            <option value="Tidak Terdeteksi">Tidak Terdeteksi</option>
+          </select>
         </div>
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn-secondary-outline" id="btnTutupModal">Tutup</button>
-        <button type="button" class="btn-verify-success" id="btnValidasiSukses">Tandai Sukses</button>
+        <button type="button" class="btn-secondary" id="btnTutupModal">Tutup</button>
+        <button type="button" class="btn-primary" id="btnSimpanVerifikasi">SIMPAN</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Konfirmasi -->
   <div class="toast-notification" id="toastMsg">
     <span>✓</span>
     <span id="toastText">Status absensi berhasil diperbarui!</span>
   </div>
 
-  <script>
-    // Toggle Sidebar
-    const sidebar = document.getElementById('sidebar');
-    document.getElementById('toggleSidebar').addEventListener('click', () => {
-      sidebar.classList.toggle('collapsed');
-    });
-
-    // Data Absensi sesuai PDF Halaman 12, 13, 14
-    const dataAbsensi = [
-      { id: 1, nama: 'Bunga Safitri Puristiana', nim: '0493949932', email: 'bunga.safitri@gmail.com', prodi: 'Rekayasa Perangkat Lunak', status: 'SUKSES', keterangan: 'Wajah terverifikasi (98.4%)', tanggal: '2026-11-10', jam: '10:32 WIB' },
-      { id: 2, nama: 'Halena Azalia Mirabel', nim: '0493949932', email: 'halena@gmail.com', prodi: 'Manajemen Retail', status: 'KENDALA', keterangan: 'Tidak Dikenali (Pencahayaan kurang)', tanggal: '2026-11-10', jam: '10:34 WIB' },
-      { id: 3, nama: 'Salmaa Nurul Qolbi', nim: '0493949932', email: 'salmaa.nurul@gmail.com', prodi: 'Statistika', status: 'KENDALA', keterangan: 'Tidak Terdeteksi (Posisi wajah miring)', tanggal: '2026-11-10', jam: '10:35 WIB' },
-      { id: 4, nama: 'Halena Azalia', nim: '0493949932', email: 'halena.azalia@gmail.com', prodi: 'Rekayasa Perangkat Lunak', status: 'SUKSES', keterangan: 'Wajah terverifikasi (96.1%)', tanggal: '2026-11-10', jam: '10:36 WIB' },
-      { id: 5, nama: 'Salma Nurul', nim: '0493949932', email: 'salma.aktuaria@gmail.com', prodi: 'Sains Aktuaria', status: 'SUKSES', keterangan: 'Wajah terverifikasi (97.0%)', tanggal: '2026-11-10', jam: '10:37 WIB' },
-      { id: 6, nama: 'Gavra Darius Ulul Albab', nim: '0493949932', email: 'gavra.darius@gmail.com', prodi: 'Rekayasa Perangkat Lunak', status: 'SUKSES', keterangan: 'Wajah terverifikasi (99.1%)', tanggal: '2026-11-10', jam: '10:38 WIB' },
-      { id: 7, nama: 'Januar Arif Wicaksono', nim: '0493949932', email: 'januar.arif@gmail.com', prodi: 'Manajemen Retail', status: 'SUKSES', keterangan: 'Wajah terverifikasi (95.8%)', tanggal: '2026-11-10', jam: '10:39 WIB' },
-      { id: 8, nama: 'Januar', nim: '0493949932', email: 'januar.rpl@gmail.com', prodi: 'Rekayasa Perangkat Lunak', status: 'SUKSES', keterangan: 'Wajah terverifikasi (97.5%)', tanggal: '2026-11-10', jam: '10:40 WIB' },
-      { id: 9, nama: 'Gavra Darius U', nim: '0493949932', email: 'gavra.u@gmail.com', prodi: 'Rekayasa Perangkat Lunak', status: 'GAGAL', keterangan: 'Batas waktu absensi habis', tanggal: '2026-11-10', jam: '-' },
-      { id: 10, nama: 'Zaky Choirul Alfan', nim: '0493949932', email: 'zaky.choirul@gmail.com', prodi: 'Statistika', status: 'SUKSES', keterangan: 'Wajah terverifikasi (98.0%)', tanggal: '2026-11-10', jam: '10:41 WIB' },
-      { id: 11, nama: 'Cokro', nim: '0493949932', email: 'cokro.rpl@gmail.com', prodi: 'Rekayasa Perangkat Lunak', status: 'SUKSES', keterangan: 'Wajah terverifikasi (96.7%)', tanggal: '2026-11-06', jam: '10:33 WIB' },
-      { id: 12, nama: 'Zaky Koirul', nim: '0493949932', email: 'zaky.koirul@gmail.com', prodi: 'Rekayasa Perangkat Lunak', status: 'SUKSES', keterangan: 'Wajah terverifikasi (97.9%)', tanggal: '2026-11-06', jam: '10:35 WIB' }
-    ];
-
-    const tbody = document.getElementById('tabelAbsensiBody');
-    const searchInput = document.getElementById('searchAbsensi');
-    const filterProdi = document.getElementById('filterProdiAbsensi');
-    let selectedDateFilter = '';
-    let activeModalItemId = null;
-
-    function getStatusClass(status) {
-      if (status === 'SUKSES') return 'sukses';
-      if (status === 'KENDALA') return 'kendala';
-      return 'gagal';
-    }
-
-    function renderTabelAbsensi() {
-      const keyword = searchInput.value.toLowerCase().trim();
-      const prodiVal = filterProdi.value;
-
-      const filtered = dataAbsensi.filter((item) => {
-        const matchKeyword =
-          item.nama.toLowerCase().includes(keyword) ||
-          item.nim.toLowerCase().includes(keyword) ||
-          item.email.toLowerCase().includes(keyword);
-        const matchProdi = prodiVal === '' || item.prodi === prodiVal;
-        const matchDate = selectedDateFilter === '' || item.tanggal === selectedDateFilter;
-        return matchKeyword && matchProdi && matchDate;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" class="text-center" style="padding: 28px; color: #9ca3af;">
-              Tidak ada data absensi untuk filter yang dipilih.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = filtered
-        .map((item, index) => {
-          const statusCls = getStatusClass(item.status);
-          const subKeterangan =
-            item.status === 'KENDALA'
-              ? `<span class="status-subtext">${item.keterangan.split(' (')[0]}</span>`
-              : '';
-
-          return `
-            <tr onclick="openDetailModal(${item.id})" style="cursor: pointer;" title="Klik untuk melihat detail ${item.nama}">
-              <td>${index + 1}</td>
-              <td style="font-weight: 500;">${item.nama}</td>
-              <td>${item.nim}</td>
-              <td>${item.prodi}</td>
-              <td class="text-center">
-                <span class="status-badge ${statusCls}">${item.status}</span>
-                ${subKeterangan}
-              </td>
-              <td class="text-center">
-                <button type="button" class="btn-action-arrow" style="border:none; background:transparent; cursor:pointer;" onclick="event.stopPropagation(); openDetailModal(${item.id})" title="Lihat Detail Laporan">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <polyline points="9 18 15 12 9 6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-              </td>
-            </tr>
-          `;
-        })
-        .join('');
-    }
-
-    searchInput.addEventListener('input', renderTabelAbsensi);
-    filterProdi.addEventListener('change', renderTabelAbsensi);
-
-    // ================= LOGIKA POPUP KALENDER =================
-    const dateTriggerBtn = document.getElementById('dateTriggerBtn');
-    const calendarPopup = document.getElementById('calendarPopup');
-    const calendarMonthYear = document.getElementById('calendarMonthYear');
-    const calendarDaysGrid = document.getElementById('calendarDaysGrid');
-    const selectedDateLabel = document.getElementById('selectedDateLabel');
-    const headerActiveDate = document.getElementById('headerActiveDate');
-
-    const namaBulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-    const namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', "Jum'at", 'Sabtu'];
-    let currentYear = 2026;
-    let currentMonth = 10; // November (0-indexed)
-
-    function renderCalendar(year, month) {
-      calendarMonthYear.textContent = `${namaBulan[month]} ${year}`;
-      calendarDaysGrid.innerHTML = '';
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const totalDays = new Date(year, month + 1, 0).getDate();
-
-      for (let i = 0; i < firstDay; i++) {
-        const emptyBtn = document.createElement('button');
-        emptyBtn.type = 'button';
-        emptyBtn.className = 'cal-day empty';
-        calendarDaysGrid.appendChild(emptyBtn);
-      }
-
-      for (let day = 1; day <= totalDays; day++) {
-        const dayBtn = document.createElement('button');
-        dayBtn.type = 'button';
-        dayBtn.className = 'cal-day';
-        dayBtn.textContent = day;
-
-        const isoDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        if (selectedDateFilter === isoDate) {
-          dayBtn.classList.add('selected');
-        }
-
-        dayBtn.addEventListener('click', () => {
-          selectedDateFilter = isoDate;
-          const dateObj = new Date(year, month, day);
-          const formattedFull = `${namaHari[dateObj.getDay()]}, ${String(day).padStart(2, '0')} ${namaBulan[month]} ${year}`;
-          selectedDateLabel.textContent = `${String(day).padStart(2, '0')} ${namaBulan[month]} ${year}`;
-          headerActiveDate.textContent = formattedFull;
-          calendarPopup.classList.remove('open');
-          renderCalendar(currentYear, currentMonth);
-          renderTabelAbsensi();
-        });
-
-        calendarDaysGrid.appendChild(dayBtn);
-      }
-    }
-
-    dateTriggerBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      calendarPopup.classList.toggle('open');
-    });
-
-    document.getElementById('prevMonthBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      currentMonth--;
-      if (currentMonth < 0) {
-        currentMonth = 11;
-        currentYear--;
-      }
-      renderCalendar(currentYear, currentMonth);
-    });
-
-    document.getElementById('nextMonthBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      currentMonth++;
-      if (currentMonth > 11) {
-        currentMonth = 0;
-        currentYear++;
-      }
-      renderCalendar(currentYear, currentMonth);
-    });
-
-    document.getElementById('resetDateBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      selectedDateFilter = '';
-      selectedDateLabel.textContent = 'cari berdasarkan tanggal';
-      headerActiveDate.textContent = 'Selasa, 10 November 2026';
-      calendarPopup.classList.remove('open');
-      renderCalendar(currentYear, currentMonth);
-      renderTabelAbsensi();
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!document.getElementById('datePickerWrapper').contains(e.target)) {
-        calendarPopup.classList.remove('open');
-      }
-    });
-
-    // ================= LOGIKA MODAL DETAIL KENDALA =================
-    const detailModal = document.getElementById('detailModal');
-    const btnValidasiSukses = document.getElementById('btnValidasiSukses');
-    const toastMsg = document.getElementById('toastMsg');
-    const toastText = document.getElementById('toastText');
-
-    function openDetailModal(id) {
-      const item = dataAbsensi.find((d) => d.id === id);
-      if (!item) return;
-
-      activeModalItemId = id;
-      document.getElementById('modalNama').textContent = item.nama;
-      document.getElementById('modalNim').textContent = item.nim;
-      document.getElementById('modalProdi').textContent = item.prodi;
-      document.getElementById('modalWaktu').textContent = `${item.tanggal} (${item.jam})`;
-      document.getElementById('modalKeterangan').textContent = item.keterangan;
-
-      const statusCls = getStatusClass(item.status);
-      document.getElementById('modalStatusBadge').innerHTML = `<span class="status-badge ${statusCls}">${item.status}</span>`;
-
-      btnValidasiSukses.style.display = item.status === 'SUKSES' ? 'none' : 'inline-block';
-      detailModal.classList.add('open');
-    }
-
-    function closeDetailModal() {
-      detailModal.classList.remove('open');
-      activeModalItemId = null;
-    }
-
-    document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
-    document.getElementById('btnTutupModal').addEventListener('click', closeDetailModal);
-
-    btnValidasiSukses.addEventListener('click', () => {
-      if (activeModalItemId === null) return;
-      const idx = dataAbsensi.findIndex((d) => d.id === activeModalItemId);
-      if (idx !== -1) {
-        dataAbsensi[idx].status = 'SUKSES';
-        dataAbsensi[idx].keterangan = 'Divalidasi manual oleh Dosen';
-        renderTabelAbsensi();
-        toastText.textContent = `Absensi ${dataAbsensi[idx].nama} berhasil diubah menjadi SUKSES.`;
-        toastMsg.classList.add('show');
-        setTimeout(() => toastMsg.classList.remove('show'), 3200);
-      }
-      closeDetailModal();
-    });
-
-    // Inisialisasi awal
-    renderCalendar(currentYear, currentMonth);
-    renderTabelAbsensi();
-
-    function handleLogout(e) {
-      e.preventDefault();
-      if (confirm('Apakah Anda yakin ingin keluar dari akun Dosen?')) {
-        window.location.href = '/login';
-      }
-    }
-  </script>
+  <script src="/dosen/assets/js/data_dummy.js"></script>
+  <script src="/dosen/assets/js/layout.js"></script>
+  <script src="/dosen/assets/js/absensi.js"></script>
 </body>
 </html>
