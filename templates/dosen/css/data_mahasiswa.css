@@ -1,0 +1,59 @@
+/* ==========================================================================
+   RAYMOO - Halaman Data Mahasiswa
+   ========================================================================== */
+
+.filter-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.btn-detail-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1.5px solid var(--card-blue-border);
+  background-color: var(--bg-white);
+  color: var(--navy-mid);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-detail-arrow:hover {
+  background-color: var(--navy-mid);
+  border-color: var(--navy-mid);
+  color: var(--text-white);
+  transform: translateX(2px);
+}
+
+.prodi-tag {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.fakultas-mini {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: var(--navy-soft);
+  color: var(--navy-mid);
+}
+
+.fakultas-mini.feb {
+  background-color: var(--card-cream);
+  color: #854d0e;
+}
+
+@media (max-width: 992px) {
+  .filter-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
